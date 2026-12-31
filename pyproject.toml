@@ -1,23 +1,21 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "simple-elements"
-version = "0.1.0"
-description = "Lightweight utilities and helpers shared across the simple-libs ecosystem."
+version = "0.1.1"
+description = "DISCONTINUED - use simplibs-sentinels instead."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
 keywords = [
-    "utilities",
-    "helpers",
     "sentinel",
-    "tools",
-    "simple-libs",
+    "unset",
+    "discontinued",
 ]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 7 - Inactive",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
@@ -35,6 +33,7 @@ Homepage = "https://github.com/simple-libs/simple-elements"
 Repository = "https://github.com/simple-libs/simple-elements"
 Issues = "https://github.com/simple-libs/simple-elements/issues"
 Changelog = "https://github.com/simple-libs/simple-elements/blob/main/CHANGELOG.md"
+Replacement = "https://pypi.org/project/simplibs-sentinels/"
 
 [project.optional-dependencies]
 dev = [

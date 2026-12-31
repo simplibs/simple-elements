@@ -5,7 +5,8 @@ _DESIGN_NOTES = """
 # utils/sentinel
 
 ## Contents
-The simple library's sentinel values — exported from the library and available to users.
+The library's sentinel values — exported from the library and available to users.
+Discontinued: superseded by `simplibs-sentinels`.
 
 | Name        | Description                                                  |
 |-------------|--------------------------------------------------------------|

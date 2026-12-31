@@ -62,9 +62,10 @@ if not value:
 For an explicit check, always use `is UNSET`.
 
 ## UNSET
-A pre-created singleton instance of `UnsetType` — serves as a shared primitive
-across the entire simple-libs ecosystem. Every library that needs to distinguish
-an unset parameter from `None` imports it from here.
+A pre-created singleton instance of `UnsetType`.
+
+## Status
+Discontinued. The current implementation lives in `simplibs-sentinels`.
 
 ## Notes
 - The `Final` annotation ensures that `UNSET` cannot be reassigned.

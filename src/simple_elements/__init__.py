@@ -1,3 +1,8 @@
+"""
+DISCONTINUED: simple-elements is no longer maintained.
+
+Use simplibs-sentinels instead: https://pypi.org/project/simplibs-sentinels/
+"""
 from .sentinels import UnsetType, UNSET
 
 __all__ = [

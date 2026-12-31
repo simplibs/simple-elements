@@ -1,88 +1,94 @@
 # simple-elements
 
-> Lightweight utilities and helpers shared across the simple-libs ecosystem —
-> each one self-contained and usable independently in any Python project.
+> ⚠️ **This project has been discontinued and is no longer maintained.**
+>
+> Its functionality has been superseded by
+> [**simplibs-sentinels**](https://pypi.org/project/simplibs-sentinels/)
+> ([GitHub](https://github.com/simplibs/simplibs-sentinels)).
+> Please use it for all new code.
 
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![Licence](https://img.shields.io/badge/licence-MIT-green)
-![PyPI](https://img.shields.io/pypi/v/simple-elements)
+![Status](https://img.shields.io/badge/status-discontinued-red)
 
 ---
 
-## Contents
+## History
 
-- [Installation](#installation)
-- [Sentinels](#sentinels)
-- [About the Simple ecosystem](#about-the-simple-ecosystem)
+`simple-elements` was one of the first libraries of the original Simple
+ecosystem. It provided a single sentinel, `UNSET`, which tells apart a value
+that was not provided from an explicitly passed `None`.
+
+The idea lives on in `simplibs-sentinels`, which offers four clearly defined
+sentinels:
+
+| Sentinel  | Meaning                                             |
+|-----------|-----------------------------------------------------|
+| `UNSET`   | The value was not provided                          |
+| `MISSING` | An expected value is absent                         |
+| `DEFAULT` | The default behaviour was explicitly requested      |
+| `EMPTY`   | The canonical empty value from Python's `inspect`   |
+
+`simple-elements` is not part of the current ecosystem. It stays available so
+that existing projects keep working and the original implementation can still
+be looked up.
 
 ---
 
-## Installation
+## Migration
+
+```bash
+pip uninstall simple-elements
+pip install simplibs-sentinels
+```
+
+Change the import:
+
+```python
+# before
+from simple_elements import UNSET, UnsetType
+
+# after
+from simplibs.sentinels import UNSET, UnsetType
+```
+
+> **Migrate all usages at once.** The two packages define *different* objects:
+> `simple_elements.UNSET is not simplibs.sentinels.UNSET`. If one part of your
+> program passes the old sentinel and another checks for the new one, the
+> `is UNSET` check silently fails. This also applies to third-party code that
+> still depends on `simple-elements`.
+
+---
+
+## Original documentation
+
+The following describes the last functional version of this library.
+
+### Installation
+
 ```bash
 pip install simple-elements
 ```
 
----
-
-## Sentinels
-
 ### UNSET and UnsetType
 
 A sentinel for distinguishing an unset value from an intentionally passed
-`None` — because `None` is a valid Python value with its own meaning.
-Evaluates as `False` in a boolean context:
+`None`. It evaluates as `False` in a boolean context:
+
 ```python
 from simple_elements import UNSET, UnsetType
 
-def connect(host: str, timeout: int | UnsetType = UNSET):
+def connect(host: str, timeout: int | None | UnsetType = UNSET):
     if timeout is UNSET:
         timeout = get_default_timeout()  # not provided → use default
     elif timeout is None:
         timeout = 0                      # None passed intentionally → no timeout
-
-if not UNSET:
-    print("UNSET is falsy ✓")            # True — bool(UNSET) == False
 ```
 
-Comparison must always use `is`, never `==`:
-```python
-value is UNSET      # ✓ correct
-value == UNSET      # ✗ never do this
-```
+Always compare with `is`, never with `==`.
 
 ---
 
-## About the Simple ecosystem
+## Licence
 
-`simple-elements` is part of the **Simple ecosystem** — a collection of small,
-self-contained Python libraries. Each one solves exactly one thing — but all
-of them share a common philosophy:
-
-**Dyslexia-friendly** — minimise mental load. Atomise code into self-contained
-units, name files after the logic they contain, write explanations that describe
-*why* — not just *what*.
-
-**Programmer's zen** — nothing should be missing and nothing should be
-superfluous. The journey is the destination: code should be fully understood;
-better to go slowly and correctly than quickly and with mistakes. The
-crystallisation approach — not perfection on the first try, but gradual
-refinement towards it.
-
-**Defensive style** — anticipate all possible failure modes so that only safe
-paths remain. Never raise unexpected errors; degrade gracefully.
-
-**Minimalism** — find the path to the goal in as few steps as possible, but
-leave nothing out. Each file has one responsibility.
-
-**Code as craft** — code should be pleasant to look at and evoke a sense of
-harmony. Treat code as a small work of art — like a carpenter carving a
-sculpture. Optimise for the user: everything should make sense without having
-to study the documentation at length.
-
-These are aspirations — a sense of direction. And that is exactly what the
-note about the journey becoming the destination is all about. 🙂
-
----
-
-*The library is covered by tests across all modules. Tests are part of the
-repository and serve as living documentation of the expected behaviour.*
+MIT
